@@ -1,0 +1,28 @@
+name: Ansible Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install yamllint and ansible-lint
+        run: pip install yamllint ansible-lint
+
+      - name: Run yamllint
+        run: |
+          yamllint -d "{extends: default, rules: {line-length: {max: 120}}}" playbooks roles
+
+      - name: Run ansible-lint
+        run: ansible-lint playbooks/

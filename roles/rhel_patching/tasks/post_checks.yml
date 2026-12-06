@@ -1,0 +1,11 @@
+---
+- name: Gather systemd service facts
+  ansible.builtin.service_facts:
+
+- name: Verify critical services are running after patching
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.services[item ~ '.service'] is defined
+      - ansible_facts.services[item ~ '.service'].state == 'running'
+    fail_msg: "Critical service {{ item }} is not running after patching."
+  loop: "{{ patch_critical_services }}"

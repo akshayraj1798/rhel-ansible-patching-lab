@@ -1,0 +1,6 @@
+---
+hardening_selinux_state: enforcing
+hardening_allowed_services:
+  - ssh
+hardening_ssh_permit_root_login: "no"
+hardening_ssh_password_auth: "no"

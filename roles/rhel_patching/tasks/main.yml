@@ -1,0 +1,9 @@
+---
+- name: Run pre-patch health and capacity checks
+  ansible.builtin.include_tasks: pre_checks.yml
+
+- name: Apply RHEL package updates
+  ansible.builtin.include_tasks: apply_patches.yml
+
+- name: Run post-patch service verification
+  ansible.builtin.include_tasks: post_checks.yml

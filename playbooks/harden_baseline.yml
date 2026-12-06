@@ -1,0 +1,6 @@
+---
+- name: Enforce RHEL security baseline
+  hosts: rhel_fleet
+  gather_facts: true
+  roles:
+    - role: rhel_hardening

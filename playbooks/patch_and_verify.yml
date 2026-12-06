@@ -1,0 +1,8 @@
+---
+- name: Patch RHEL fleet with pre- and post-patch verification
+  hosts: rhel_fleet
+  serial: "25%"
+  max_fail_percentage: 10
+  gather_facts: true
+  roles:
+    - role: rhel_patching
