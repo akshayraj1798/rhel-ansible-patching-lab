@@ -2,7 +2,7 @@
 - name: Apply security-only updates via DNF
   ansible.builtin.dnf:
     name: "*"
-    state: latest
+    state: latest  # noqa: package-latest
     security: true
     update_cache: true
   when: rhel_patching_security_only | bool
@@ -10,14 +10,14 @@
 - name: Apply full package updates via DNF
   ansible.builtin.dnf:
     name: "*"
-    state: latest
+    state: latest  # noqa: package-latest
     update_cache: true
   when: not (rhel_patching_security_only | bool)
 
 - name: Check if reboot is required
   ansible.builtin.command: needs-restarting -r
-  register: reboot_check
-  failed_when: reboot_check.rc not in [0, 1]
+  register: rhel_patching_reboot_check
+  failed_when: rhel_patching_reboot_check.rc not in [0, 1]
   changed_when: false
 
 - name: Reboot host cleanly when kernel or core libraries updated
@@ -26,4 +26,4 @@
     reboot_timeout: "{{ rhel_patching_reboot_timeout }}"
   when:
     - rhel_patching_allow_reboot | bool
-    - reboot_check.rc == 1
+    - rhel_patching_reboot_check.rc == 1

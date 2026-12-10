@@ -1,24 +1,24 @@
 ---
 - name: Check available space on /var
   ansible.builtin.command: df -Pm /var
-  register: var_df
+  register: rhel_patching_var_df
   changed_when: false
 
 - name: Assert /var has sufficient free space
   ansible.builtin.assert:
     that:
-      - (var_df.stdout_lines[1].split()[3] | int) >= rhel_patching_min_var_free_mb
+      - (rhel_patching_var_df.stdout_lines[1].split()[3] | int) >= rhel_patching_min_var_free_mb
     fail_msg: "Insufficient free space on /var before patching."
 
 - name: Check available space on /boot
   ansible.builtin.command: df -Pm /boot
-  register: boot_df
+  register: rhel_patching_boot_df
   changed_when: false
 
 - name: Assert /boot has sufficient free space
   ansible.builtin.assert:
     that:
-      - (boot_df.stdout_lines[1].split()[3] | int) >= rhel_patching_min_boot_free_mb
+      - (rhel_patching_boot_df.stdout_lines[1].split()[3] | int) >= rhel_patching_min_boot_free_mb
     fail_msg: "Insufficient free space on /boot before kernel updates."
 
 - name: Verify enabled repositories are reachable
