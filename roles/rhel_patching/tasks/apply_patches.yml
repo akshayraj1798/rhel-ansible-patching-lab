@@ -5,14 +5,14 @@
     state: latest
     security: true
     update_cache: true
-  when: patch_security_only | bool
+  when: rhel_patching_security_only | bool
 
 - name: Apply full package updates via DNF
   ansible.builtin.dnf:
     name: "*"
     state: latest
     update_cache: true
-  when: not (patch_security_only | bool)
+  when: not (rhel_patching_security_only | bool)
 
 - name: Check if reboot is required
   ansible.builtin.command: needs-restarting -r
@@ -23,7 +23,7 @@
 - name: Reboot host cleanly when kernel or core libraries updated
   ansible.builtin.reboot:
     msg: "Controlled reboot initiated by rhel_patching role"
-    reboot_timeout: "{{ patch_reboot_timeout }}"
+    reboot_timeout: "{{ rhel_patching_reboot_timeout }}"
   when:
-    - patch_allow_reboot | bool
+    - rhel_patching_allow_reboot | bool
     - reboot_check.rc == 1

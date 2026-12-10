@@ -2,7 +2,7 @@
 - name: Enforce SELinux mode
   ansible.posix.selinux:
     policy: targeted
-    state: "{{ hardening_selinux_state }}"
+    state: "{{ rhel_hardening_selinux_state }}"
 
 - name: Ensure firewalld is enabled and running
   ansible.builtin.systemd:
@@ -16,7 +16,7 @@
     permanent: true
     immediate: true
     state: enabled
-  loop: "{{ hardening_allowed_services }}"
+  loop: "{{ rhel_hardening_allowed_services }}"
 
 - name: Harden sshd_config drop-in
   ansible.builtin.copy:
@@ -25,8 +25,8 @@
     group: root
     mode: "0600"
     content: |
-      PermitRootLogin {{ hardening_ssh_permit_root_login }}
-      PasswordAuthentication {{ hardening_ssh_password_auth }}
+      PermitRootLogin {{ rhel_hardening_ssh_permit_root_login }}
+      PasswordAuthentication {{ rhel_hardening_ssh_password_auth }}
       MaxAuthTries 4
       ClientAliveInterval 300
       ClientAliveCountMax 2
